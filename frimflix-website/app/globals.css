@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5f3ec;
+  color: #101010;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #101010;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.marquee-track {
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/*
+ * Signature "torn paper" panel shapes — the jagged black silhouette that
+ * anchors the hero and closing CTA. Two variants so the hero and the final
+ * CTA don't read as the exact same stamp repeated.
+ */
+.torn-panel {
+  clip-path: polygon(
+    0% 4%,
+    8% 0%,
+    16% 5%,
+    24% 1%,
+    32% 6%,
+    40% 2%,
+    48% 5%,
+    56% 0%,
+    64% 4%,
+    72% 1%,
+    80% 5%,
+    88% 2%,
+    96% 6%,
+    100% 3%,
+    100% 97%,
+    92% 100%,
+    84% 95%,
+    76% 99%,
+    68% 94%,
+    60% 98%,
+    52% 95%,
+    44% 100%,
+    36% 96%,
+    28% 99%,
+    20% 95%,
+    12% 98%,
+    4% 94%,
+    0% 97%
+  );
+}
+
+.torn-panel-alt {
+  clip-path: polygon(
+    0% 3%,
+    9% 6%,
+    18% 1%,
+    27% 5%,
+    36% 0%,
+    45% 4%,
+    54% 1%,
+    63% 6%,
+    72% 2%,
+    81% 5%,
+    90% 0%,
+    100% 4%,
+    100% 96%,
+    91% 99%,
+    82% 95%,
+    73% 100%,
+    64% 95%,
+    55% 99%,
+    46% 94%,
+    37% 98%,
+    28% 95%,
+    19% 100%,
+    10% 96%,
+    0% 98%
+  );
+}
